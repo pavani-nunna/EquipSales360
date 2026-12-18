@@ -1,7 +1,7 @@
 name: Keep Streamlit apps awake
 on:
   schedule:
-    - cron: '0 */8 * * *' # Runs every 8 hours
+    - cron: '0 */8 * * *'
   workflow_dispatch:
 jobs:
   keep-alive:
@@ -9,9 +9,11 @@ jobs:
     steps:
       - uses: gpenessot/streamlit-keep-alive@v1
         with:
+          timeout: 180
           app-urls: |
             https://mechsense-ai-9q3fhdt8mwr6lkernuawjm.streamlit.app/
             https://equipsales360-ng5rpv7a9tcw8c2hzx7ygy.streamlit.app/
+            
 
             
             
