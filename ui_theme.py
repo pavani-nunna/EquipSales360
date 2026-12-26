@@ -66,6 +66,18 @@ _ICONS = {
     "file": '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
     "download": '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
     "gear": '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+    "search": '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    "shield": '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+    "sparkles": '<path d="M9.94 14.06 8 20l-1.94-5.94L0 12l6.06-2.06L8 4l1.94 5.94L16 12z" transform="translate(3 0)"/><path d="M19 3v4"/><path d="M21 5h-4"/>',
+    "gauge": '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+    "store": '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>',
+    "calculator": '<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
+    "route": '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+    "heart": '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+    "message": '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+    "archive": '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+    "layout": '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>',
+    "bot": '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
     "inbox": '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
 }
 
@@ -85,7 +97,14 @@ _MODULE_ICONS = {
     "Reports": "chart",
 }
 # Sidebar order (must match the order of the navigation radio in app.py).
-_NAV_ORDER = list(_MODULE_ICONS.values())
+_LEGACY_NAV = list(_MODULE_ICONS.values())
+_NAV_ORDER = list(_LEGACY_NAV)
+
+
+def set_navigation(icon_names):
+    """Set the sidebar icon order (must match the order of the navigation radio)."""
+    global _NAV_ORDER
+    _NAV_ORDER = list(icon_names)
 
 
 def icon_svg(name, size=20, stroke=2):
@@ -307,6 +326,7 @@ SIDEBAR_NAV_RULES
 .eq-page-head h1.eq-page-title { color: var(--eq-ink) !important; font-size: clamp(22px, 2.4vw, 30px) !important; font-weight: 800 !important; letter-spacing: -.035em !important; line-height: 1.12 !important; margin: 0 !important; padding: 0 !important; }
 .eq-page-sub { color: var(--eq-muted); font-size: 14px; margin: 5px 0 0; line-height: 1.45; }
 .eq-page-meta { margin: 0 !important; }
+[data-testid="stSidebarNav"], [data-testid="stSidebarNavItems"] { display: none !important; }
 .eq-page-index { margin-left: auto; align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--eq-muted); background: #fff; border: 1px solid var(--eq-line); padding: 5px 11px; border-radius: 999px; }
 
 /* ---------- Section headings ---------- */
@@ -587,12 +607,22 @@ table.eq-compare thead th:first-child { background: #101B2D; }
   .eq-rank { flex-direction: column; }
   [data-testid="stForm"] { padding: 16px 14px 12px !important; }
 }
+/* Sidebar select boxes: dark text on white so the chosen value is readable */
+[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] *,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [role="combobox"],
+[data-testid="stSidebar"] [data-testid="stSelectbox"] input { color: #172033 !important; -webkit-text-fill-color: #172033 !important; opacity: 1 !important; }
+[data-testid="stSidebar"] [data-testid="stSelectbox"] label p { color: #9fb0c8 !important; font-size: 12px !important; }
 </style>
 """
 
 
-def apply_dashboard_theme():
-    """Apply the shared EquipSales360 design system to every module."""
+def apply_dashboard_theme(nav_icons=None):
+    """Apply the shared EquipSales360 design system to every module.
+
+    *nav_icons* optionally replaces the sidebar icon order (used by the AI
+    platform shell, which has a different navigation from the legacy app).
+    """
+    set_navigation(nav_icons or _LEGACY_NAV)
     st.markdown(_CSS.replace("SIDEBAR_NAV_RULES", _sidebar_nav_css()), unsafe_allow_html=True)
 
 
@@ -668,6 +698,41 @@ def render_module_header(title, subtitle, module_number, icon):
         </section>
         """
     )
+
+
+def page_header(title, subtitle, icon="layers", eyebrow="EquipSales360 AI", badge=None):
+    """Generic page heading used by the AI platform modules."""
+    badge_html = f'<div class="eq-page-index">{esc(badge)}</div>' if badge else ""
+    render(
+        f"""
+        <section class="eq-page-head">
+          <div class="eq-page-icon">{icon_svg(icon, 26, 1.9)}</div>
+          <div>
+            <div class="eq-page-meta">{esc(eyebrow)}</div>
+            <h1 class="eq-page-title">{esc(title)}</h1>
+            <div class="eq-page-sub">{esc(subtitle)}</div>
+          </div>
+          {badge_html}
+        </section>
+        """
+    )
+
+
+def demo_banner(text="DEMONSTRATION DATA - fictional company, simulated and illustrative figures. Not real business data."):
+    render(f'<div class="eq-note brand">{icon_svg("alert", 18)}<div><b>{esc(text)}</b></div></div>')
+
+
+_LABEL_TONES = {
+    "Actual": "success", "Verified": "success", "Based on supplied source": "info",
+    "Estimated": "warning", "Assumed": "warning", "Sample information": "neutral",
+    "Unverified": "danger", "Demonstration (simulated)": "brand", "Simulated": "brand",
+    "Fact": "success", "Assumption": "warning", "Estimate": "warning",
+}
+
+
+def label_pill(text):
+    """Pill for a data-provenance label (Actual / Estimated / Simulated ...)."""
+    return pill(text, _LABEL_TONES.get(str(text), "neutral"))
 
 
 def section_header(title, subtitle=None, number=None):
