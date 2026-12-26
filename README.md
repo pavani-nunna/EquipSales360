@@ -16,7 +16,7 @@ Open the address Streamlit prints (usually http://localhost:8501).
   Everything in it is fictional or simulated and is labelled so on every page. Reset it any time in Settings (Administrator role).
 * The previous 12-module app still runs: `python -m streamlit run legacy_app.py`. Its data is also viewable (read-only) under **Legacy Data**.
 
-## The 16 modules (19 navigation entries)
+## The 16 AI modules (19 navigation entries)
 | # | Module | Page |
 |---|---|---|
 | 1 | Enterprise AI Transformation Dashboard | Dashboard |
@@ -36,6 +36,31 @@ Open the address Streamlit prints (usually http://localhost:8501).
 | 15 | Human Decision & AI Governance Centre (audit trail) | Human Decision Centre |
 | 16 | **AI-Powered Market & Territory Intelligence** (new) | Territory Intelligence |
 | - | AI Assistant, Legacy Data, Settings | supporting pages |
+
+## Industrial Equipment Suite (your original 12 modules, now inside app.py)
+The sidebar has two sections: **AI Adoption Platform** and **Industrial Equipment Suite**. A pre-sales engineer can serve one client on both sides in the same session.
+
+| Equipment Suite page | Original module |
+|---|---|
+| Equipment Dashboard | Dashboard |
+| Territory Overview | Territory Intelligence (original) |
+| Customers & Leads | Customers & Leads (add / update stage) |
+| Site Assessment | Site Assessment (form + records) |
+| Equipment Library | Equipment Library |
+| Equipment Recommendation | Equipment Recommendation (suitability scoring) |
+| Equipment Comparison | Equipment Comparison |
+| Productivity & ROI | Productivity & ROI calculator |
+| Sales Pipeline | Sales Management |
+| After-Sales (AMC) | After-Sales |
+| Field Activities | Field Activities Management |
+| Equipment Reports | Reports |
+
+* The pages are generated from the blocks of `legacy_app.py`; a test proves each ported page body is *identical* code. They still call `database.py`, `sales_targets.py`, `after_sales_db.py`, `field_activities_db.py` and `field_activities_page.py`. Those files and `legacy_app.py` are unchanged; `python -m streamlit run legacy_app.py` still works on its own.
+* **My workspace only.** These modules are wired to your own `equipsales360.db`. In the demonstration workspace the suite explains this and shows nothing, so demo banners are never mixed with your real records and the demo cannot change them.
+* **Viewer role is read-only** here too: every Save button is disabled. Analyst, Approver and Administrator can save.
+* **Not in the AI audit trail:** equipment-suite saves use the original functions and, as before, are not written to the governance audit log. No migration or existing table was changed.
+* The two sections share one selection: choosing a page in one section clears the other.
+* The pages are 12 files named `pages/equip_*.py`. Their entry point is `render_page(ctx)` (not `render`) because the original code uses `ui_theme.render`.
 
 ## Market & Territory Intelligence (module 16)
 Connects territory data with customer discovery, solution demand and a consultative sales brief. Four tabs:
@@ -81,7 +106,7 @@ and the audit trail work. Add real sign-in before multi-user use.
 ## Project layout
 ```
 app.py            new shell (navigation + workspace + role)      legacy_app.py   the previous 12-module app (unchanged logic)
-pages/            one module per file                             services/       business rules (no UI code), fully tested
+pages/            one module per file (equip_*.py = ported equipment suite)                            services/       business rules (no UI code), fully tested
 db/               connection + versioned migrations               ai/             provider adapter (OpenAI, Anthropic, Demo) + assistant
 reports/          report builders + CSV/PDF export                components/     shared UI helpers
 config/           paths, logging                                  tests/          pytest suite (see TEST_REPORT.md)

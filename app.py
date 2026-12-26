@@ -47,8 +47,24 @@ NAV = [
     ("Settings", "gear", "settings"),
 ]
 
+# Industrial Equipment Suite: the original equipment-sales modules, now interactive inside this app (see components/equip_suite.py).
+EQUIP_NAV = [
+    ("Equipment Dashboard", "dashboard", "equip_dashboard"),
+    ("Territory Overview", "map", "equip_territory"),
+    ("Customers & Leads", "users", "equip_customers"),
+    ("Site Assessment", "clipboard", "equip_site_assessment"),
+    ("Equipment Library", "truck", "equip_library"),
+    ("Equipment Recommendation", "target", "equip_recommendation"),
+    ("Equipment Comparison", "scale", "equip_comparison"),
+    ("Productivity & ROI", "calculator", "equip_roi"),
+    ("Sales Pipeline", "briefcase", "equip_sales"),
+    ("After-Sales (AMC)", "wrench", "equip_after_sales"),
+    ("Field Activities", "route", "equip_field_activities"),
+    ("Equipment Reports", "chart", "equip_reports"),
+]
+
 st.set_page_config(page_title=APP_NAME, page_icon="🛠", layout="wide", initial_sidebar_state="expanded")
-ui.apply_dashboard_theme(nav_icons=[n[1] for n in NAV])
+ui.apply_dashboard_theme(nav_icons=[n[1] for n in NAV], nav_groups={"nav_ai": [n[1] for n in NAV], "nav_eq": [n[1] for n in EQUIP_NAV]})
 
 st.sidebar.markdown(
     f'<div class="eq-brand"><div class="eq-brand-mark">{ui.icon_svg("sparkles", 24, 2.2)}</div><div>'
@@ -60,7 +76,15 @@ ws_key = st.sidebar.selectbox("Workspace", list(WORKSPACES), format_func=lambda 
 role_names = {"Viewer": "Viewer (read-only)", "Analyst": "Analyst", "Approver": "Approver", "Administrator": "Administrator"}
 role = st.sidebar.selectbox("Acting as (demonstration role)", perm.ROLES, index=1, format_func=lambda r: role_names[r], key="role",
                             help="This is a role selector for demonstration, not real sign-in. See Settings.")
-page = st.sidebar.radio("Navigate", [n[0] for n in NAV], key="nav_page")
+
+
+def _only_one_section(chosen):
+    """Two sidebar sections, one active page: choosing in one section clears the other."""
+    st.session_state["nav_eq" if chosen == "nav_ai" else "nav_ai"] = None
+
+
+page = st.sidebar.radio("AI Adoption Platform", [n[0] for n in NAV], key="nav_ai", on_change=_only_one_section, args=("nav_ai",))
+equip_page = st.sidebar.radio("Industrial Equipment Suite", [n[0] for n in EQUIP_NAV], index=None, key="nav_eq", on_change=_only_one_section, args=("nav_eq",))
 st.sidebar.markdown('<div class="eq-side-foot">Advisory platform: people make and own every decision.<br>Sample data is always labelled.</div>',
                     unsafe_allow_html=True)
 
@@ -75,9 +99,14 @@ conn = connect(db_path)
 actor = perm.Actor(f"{role} (demonstration role)", role)
 ctx = Ctx(conn=conn, actor=actor, ws_key=ws_key, is_demo=WORKSPACES[ws_key]["is_demo"])
 
-module = next(n[2] for n in NAV if n[0] == page)
+if equip_page:
+    module = next(n[2] for n in EQUIP_NAV if n[0] == equip_page)
+else:
+    module = next((n[2] for n in NAV if n[0] == page), NAV[0][2])
 try:
-    importlib.import_module(f"pages.{module}").render(ctx)
+    _page = importlib.import_module(f"pages.{module}")
+    # Ported equipment pages expose render_page (their body uses ui_theme.render, so they cannot define `render`).
+    (getattr(_page, "render_page", None) or _page.render)(ctx)
 except Exception as e:
     log.exception("page %s failed", module)
     st.error(f"This page hit an unexpected error: {e}")

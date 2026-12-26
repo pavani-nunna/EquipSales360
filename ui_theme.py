@@ -99,12 +99,20 @@ _MODULE_ICONS = {
 # Sidebar order (must match the order of the navigation radio in app.py).
 _LEGACY_NAV = list(_MODULE_ICONS.values())
 _NAV_ORDER = list(_LEGACY_NAV)
+_NAV_GROUPS = {}
 
 
 def set_navigation(icon_names):
     """Set the sidebar icon order (must match the order of the navigation radio)."""
-    global _NAV_ORDER
+    global _NAV_ORDER, _NAV_GROUPS
     _NAV_ORDER = list(icon_names)
+    _NAV_GROUPS = {}
+
+
+def set_navigation_groups(groups):
+    """Several sidebar radios, each with its own icon order: {widget_key: [icon names]} (Streamlit >= 1.39 adds .st-key-<key>)."""
+    global _NAV_GROUPS
+    _NAV_GROUPS = {k: list(v) for k, v in groups.items()}
 
 
 def icon_svg(name, size=20, stroke=2):
@@ -165,13 +173,15 @@ def _sidebar_nav_css():
 {_opt(":has(input:checked)::before")} {{ background-color: var(--eq-orange); }}
 {_opt(":has(input:checked) p")} {{ color: #fff !important; font-weight: 700; }}
 """
-    for index, name in enumerate(_NAV_ORDER, start=1):
-        url = _icon_mask_url(name)
-        css += (
-            f'{_SB} [role="radiogroup"] > label:nth-of-type({index})::before, '
-            f'{_SB} [role="radiogroup"] > div:nth-of-type({index}) > [data-testid="stRadioOption"]::before '
-            f"{{ -webkit-mask-image: {url}; mask-image: {url}; }}\n"
-        )
+    scopes = [(f".st-key-{k} ", icons) for k, icons in _NAV_GROUPS.items()] if _NAV_GROUPS else [("", _NAV_ORDER)]
+    for scope, icons in scopes:
+        for index, name in enumerate(icons, start=1):
+            url = _icon_mask_url(name)
+            css += (
+                f'{_SB} {scope}[role="radiogroup"] > label:nth-of-type({index})::before, '
+                f'{_SB} {scope}[role="radiogroup"] > div:nth-of-type({index}) > [data-testid="stRadioOption"]::before '
+                f"{{ -webkit-mask-image: {url}; mask-image: {url}; }}\n"
+            )
     return css
 
 
@@ -616,13 +626,15 @@ table.eq-compare thead th:first-child { background: #101B2D; }
 """
 
 
-def apply_dashboard_theme(nav_icons=None):
+def apply_dashboard_theme(nav_icons=None, nav_groups=None):
     """Apply the shared EquipSales360 design system to every module.
 
     *nav_icons* optionally replaces the sidebar icon order (used by the AI
     platform shell, which has a different navigation from the legacy app).
     """
     set_navigation(nav_icons or _LEGACY_NAV)
+    if nav_groups:
+        set_navigation_groups(nav_groups)
     st.markdown(_CSS.replace("SIDEBAR_NAV_RULES", _sidebar_nav_css()), unsafe_allow_html=True)
 
 
